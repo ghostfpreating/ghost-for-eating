@@ -157,5 +157,5 @@ class Game {
   }
 }
 const tick = () => new Promise(r => setTimeout(r)), sleep = ms => new Promise(r => setTimeout(r, ms));
-const G = window.G = new Game(); G.boot().catch(e => { console.error(e); document.getElementById('veil').style.opacity = 0; const p = document.createElement('p'); p.style.cssText = 'position:fixed;inset:auto 20px 20px;color:#e4dfd0;z-index:99'; p.textContent = tr('Start fehlgeschlagen: ') + e.message; document.body.append(p); });
+const G = window.G = new Game(); G.boot().then(() => { try { sessionStorage.removeItem('frisch'); } catch { } }, async e => { console.error(e); if (await window.frisch?.()) return; document.getElementById('veil').style.opacity = 0; const p = document.createElement('p'); p.style.cssText = 'position:fixed;inset:auto 20px 20px;color:#e4dfd0;z-index:99'; p.textContent = tr('Start fehlgeschlagen: ') + e.message; document.body.append(p); });
 export { G, ORDERS };
