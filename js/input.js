@@ -1,0 +1,27 @@
+// Eingabe: Touch (Joystick, Blickfläche, Tasten) – ergänzend Tastatur, Maus und Gamepad.
+import { settings as C } from './save.js';
+export class Input {
+  constructor() {
+    this.mx = this.mz = 0; this.lx = this.ly = 0; this.run = false; this.keys = {}; this.on = {}; this.enabled = false; this.joy = null; this.look = null; this.last = 'touch';
+    const L = this.layer = document.getElementById('touch'), J = this.J = document.getElementById('joy'), K = this.K = J.firstElementChild;
+    L.addEventListener('pointerdown', e => { if (!this.enabled) return; e.preventDefault(); if (e.pointerType === 'mouse') { this.last = 'mouse'; if (document.pointerLockElement !== L) { try { L.requestPointerLock()?.catch?.(() => { }); } catch { } this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId, m: 0 }; } else this.on.use?.(); return; }
+      this.last = 'touch'; const left = C.lefty ? e.clientX > innerWidth * .58 : e.clientX < innerWidth * .42; try { L.setPointerCapture(e.pointerId); } catch { }
+      if (left && !this.joy && e.clientY > innerHeight * .25) { const r = this.R(), b = this.base(); let x = e.clientX, y = e.clientY; if (Math.hypot(x - b[0], y - b[1]) < r * 1.25) [x, y] = b; this.joy = { id: e.pointerId, x, y }; J.classList.add('on'); this.place(x, y); this.stick(e); } else if (!this.look) this.look = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), m: 0 }; });
+    L.addEventListener('pointermove', e => { const evs = e.getCoalescedEvents?.() || [e], q = evs[evs.length - 1] || e; if (this.joy?.id === e.pointerId) this.stick(q); else if (this.look?.id === e.pointerId) { const l = this.look, dx = q.clientX - l.x, dy = q.clientY - l.y; l.x = q.clientX; l.y = q.clientY; l.m += Math.abs(dx) + Math.abs(dy); this.lx += dx * .0052; this.ly += dy * .0044; } else if (this.drag?.id === e.pointerId) { const dx = q.clientX - this.drag.x, dy = q.clientY - this.drag.y; this.drag.x = q.clientX; this.drag.y = q.clientY; this.drag.m += Math.abs(dx) + Math.abs(dy); if (!document.pointerLockElement) { this.lx += dx * .004; this.ly += dy * .0035; } } });
+    const up = e => { if (this.joy?.id === e.pointerId) this.release(); if (this.look?.id === e.pointerId) { const l = this.look; this.look = null; if (e.type === 'pointerup' && l.m < 12 && performance.now() - l.t < 320) this.on.tap?.(l.sx, l.sy); } if (this.drag?.id === e.pointerId) this.drag = null; }; L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up); L.addEventListener('lostpointercapture', up); L.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('mousemove', e => { if (this.enabled && document.pointerLockElement === L) { this.lx += Math.max(-120, Math.min(120, e.movementX)) * .0023; this.ly += Math.max(-120, Math.min(120, e.movementY)) * .0021; } });
+    addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.code; if (this.enabled && ['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) e.preventDefault(); if (e.repeat) return; this.keys[k] = 1; if (this.enabled) this.last = 'key'; this.on.key?.(k); }); addEventListener('keyup', e => { delete this.keys[e.code]; }); addEventListener('blur', () => { this.keys = {}; this.release(); this.look = null; }); this.layout();
+  }
+  R() { return 62 * C.joy; }
+  base() { const m = this.R() + 34, sl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sl')) || 0; return [C.lefty ? innerWidth - m - 6 : m + 6 + sl, innerHeight - m - 14]; }
+  place(x, y) { const r = this.R(); this.J.style.cssText = `left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`; this.J.dataset.x = x; }
+  layout() { this.place(...this.base()); this.K.style.transform = ''; }
+  stick(e) { const j = this.joy, r = this.R(), dx = e.clientX - j.x, dy = e.clientY - j.y, l = Math.hypot(dx, dy), k = Math.min(1, l / r), n = l > 1 ? 1 / l : 0, dead = .12, v = k < dead ? 0 : Math.pow((k - dead) / (1 - dead), 1.25); this.mx = dx * n * v; this.mz = dy * n * v; this.K.style.transform = `translate(${dx * n * k * r * .62}px,${dy * n * k * r * .62}px)`; }
+  release() { this.joy = null; this.mx = this.mz = 0; this.J.classList.remove('on'); this.layout(); }
+  setEnabled(v) { this.enabled = v; if (!v) { this.release(); this.look = this.drag = null; this.lx = this.ly = 0; if (document.pointerLockElement) document.exitPointerLock?.(); } }
+  /** Bewegung (x,z) und Blickänderung seit letztem Frame */
+  read(dt) {
+    let x = this.mx, z = this.mz; const k = this.keys; if (this.enabled) { x += (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0); z += (k.KeyS || k.ArrowDown ? 1 : 0) - (k.KeyW || k.ArrowUp ? 1 : 0); this.lx += ((k.ArrowRight ? 1 : 0) - (k.ArrowLeft ? 1 : 0)) * dt * 2; const g = navigator.getGamepads?.()[0]; if (g) { const q = v => Math.abs(v) < .16 ? 0 : v; x += q(g.axes[0] || 0); z += q(g.axes[1] || 0); this.lx += q(g.axes[2] || 0) * dt * 2.6; this.ly += q(g.axes[3] || 0) * dt * 1.9; const b = i => g.buttons[i]?.pressed, p = this.pad || {}, n = { KeyE: b(0), KeyF: b(3), KeyI: b(2), Escape: b(9), KeyM: b(8), KeyP: b(1) }; for (const c in n) if (n[c] && !p[c]) this.on.key?.(c); this.pad = n; this.prun = b(10) || b(6); } }
+    const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; } const o = { x, z, lx: this.lx * C.sens, ly: this.ly * C.sens * (C.invert ? -1 : 1), run: this.run || k.ShiftLeft || k.ShiftRight || this.prun }; this.lx = this.ly = 0; return o;
+  }
+}
