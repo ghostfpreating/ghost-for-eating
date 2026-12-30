@@ -69,7 +69,8 @@ export class Story {
   // ---- Geld ----
   /** Geld, das im Haus herumliegt */
   money(p) {
-    const G = this.G, d = this.d; d.geld.forEach(([s, n, q], i) => { if ((q || i % 5 + 1) !== p || this.f['g:' + i]) return; 
+    const G = this.G, d = this.d; for (const e of [...G.placed]) if (/^geld\d/.test(e.id)) e.remove(); // Liegengelassenes vom vorigen Kunden ist weg
+    d.geld.forEach(([s, n, q], i) => { if ((q || i % 5 + 1) !== p || this.f['g:' + i]) return; 
       G.place('geld' + n, ...this.spot(s), { id: 'geld' + i, label: 'PICK UP', name: `${n} €`, r: .2, s: n > 4 ? 1.25 : 1.7, dy: /\.(bed|seat)$/.test(s) ? .012 : 0, ry: i, use: e => { e.remove(); this.f['g:' + i] = 1; this.pay(n, c => tr`+${n} € – Im Haus gefunden. Neuer Kontostand: ${c} €`); G.A.play('cash', { vol: .6 }); G.ui.info(tr`${n} € gefunden. Du hast jetzt ${d.cash} €.`, 2.6); this.save(); } }); });
   }
   /** Belohnung gutschreiben bzw. nach einem Fang die Hälfte verlieren; beides steht als Nachricht im Handy */
