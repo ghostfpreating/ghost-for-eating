@@ -12,7 +12,7 @@ const MICI = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6
 const HINTS = ['Steigt die Musik immer höher, ist etwas hinter dir her.', 'Manche Türen öffnen sich erst, wenn das Haus es will.', 'Wer rennt, wird gehört.', 'Kleiderschränke sind groß genug für eine Person. Nur für eine.', 'Unter Betten und Schreibtischen ist Platz. Du kannst dich dort jederzeit verstecken.', 'Halte die Taschenlampe bereit. Batterien liegen dort, wo früher jemand gewohnt hat.', 'Lies alles. Das Haus schreibt mit.', 'Wenn es plötzlich still wird: bleib nicht stehen.', 'Im Spiegel ist manchmal mehr Platz als im Raum.', 'Der Scanner piept schneller, je näher du deinem Ziel bist.', 'Die Uhr in der Eingangshalle geht nicht falsch. Sie geht nur nicht weiter.', 'Mach beide Augen auf. Eines reicht hier nicht.'];
 const fmtT = s => { s |= 0; const H = s / 3600 | 0, M = (s % 3600) / 60 | 0; return H ? `${H} h ${M} min` : `${M} min`; };
 const fmtD = t => new Date(t).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const COL = { Mia: '#a14f6e', Marco: '#6a7a3a', Hamid: '#2f7f86', Theo: '#8a6a2c', 'Unbekannter Kunde': '#3a3f44', 'Letzter Kunde': '#5a2430', 'Unbekannte Nummer': '#454a50' };
+const COL = { Mia: '#a14f6e', Marco: '#6a7a3a', Hamed: '#2f7f86', Theo: '#8a6a2c', 'Unbekannter Kunde': '#3a3f44', 'Letzter Kunde': '#5a2430', 'Unbekannte Nummer': '#454a50' };
 
 export class UI {
   constructor(G) {

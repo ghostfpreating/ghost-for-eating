@@ -52,7 +52,7 @@ class Game {
   enterMenu() { this.reset(); this.state = 'menu'; this.d = null; this.ph = { lamp: 1, amb: 1.15, flicker: .05 }; this.menuT = { f: 6, l: 3, d: 4, far: 9, h: 14 }; this.farOn = 1; this.A.setMood('menu'); this.ambient(ROOMS.menu); this.ui.menu(); this.onModal(); this.ui.veil(0, 1.2); }
   async toMenu() { this.ui.veil(1, .5); this.ui.clear(); this.state = 'load'; this.onModal(); this.pause(false); this.S.stop(); await sleep(550); if (this.dirty) await this.freshWorld(); this.applySettings(); this.enterMenu(); }
   async newGame(diff) { const c = () => String(Math.floor(rr(100, 1000))); const d = { v: 1, diff, phase: 0, f: {}, inv: [], bat: 1, spare: 0, cash: 11, loot: {}, msgs: {}, explored: [], eq: [], time: 0, date: Date.now(), last: 'Prolog', c3: c(), c4: c() + (Math.random() * 10 | 0), amp: pick([23, 27, 30, 33]), pos: null, room: 'zimmer', open: [] }; this.stat.runs++; meta.save(); this.ui.veil(1, 1.5); this.A.play('start'); this.A.setMood('off', 1.5); await sleep(1700); await this.start(d); }
-  load(d) { if (d) { this.ui.clear(); this.start(JSON.parse(JSON.stringify(d))); } }
+  load(d) { if (d) { this.ui.clear(); this.start(JSON.parse(JSON.stringify(d).replace(/Hamid/g, 'Hamed').replace('1. Snooz.', '1. Snus.').replace('2. Einer Vibe.', '2. Einer Vape.'))); } } // alte Namen in früheren Spielständen
   /** Spielstand laden/aufbauen: Welt der Phase erzeugen, dann Geschichte an der gespeicherten Stelle fortsetzen */
   async start(d) {
     this.state = 'load'; this.reset(); this.onModal(); const p = PHASES[d.phase], L = this.ui.loading(d.phase ? p.sub : '', d.phase ? p.title : 'PROLOG'); this.ui.veil(0, .3); this.A.unlock(); await sleep(350);
