@@ -11,7 +11,7 @@ export class Mic {
     let s; try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } }); } catch (e) { this.session(0); return /NotAllowed|Security|Permission/i.test(e.name) ? 'denied' : 'none'; }
     const A = this.G.A; A.unlock(); const c = A.c; if (!c) { s.getTracks().forEach(t => t.stop()); return 'none'; } c.resume?.(); this.st = s; this.tk = s.getAudioTracks()[0]; this.src?.disconnect(); const src = this.src = c.createMediaStreamSource(s), hp = c.createBiquadFilter(), lp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 130; lp.type = 'lowpass'; lp.frequency.value = 4800; this.an = c.createAnalyser(); this.an.fftSize = 1024; this.buf = new Float32Array(1024); src.connect(hp); hp.connect(lp); lp.connect(this.an); this.tk.enabled = false; return 'ok';
   }
-  session(on) { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'play-and-record' : 'auto'; } catch { } }
+  session(on) { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'play-and-record' : 'playback'; } catch { } }
   /** Nur zuhören, wenn es wirklich gebraucht wird */
   listen(on) { if (this.tk) this.tk.enabled = !!on; if (!on) this.val = 0; }
   close() { this.st?.getTracks().forEach(t => t.stop()); this.src?.disconnect(); this.src = this.st = this.tk = null; this.session(0); }

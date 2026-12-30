@@ -1,6 +1,7 @@
 // Sounddesign aus Synthese und Klangdateien (sfx/): Busse, Raumhall je Raumprofil, 3D-Position, Dämpfung durch Türen, adaptive Musik.
 import { lang, locale } from './i18n.js';
 import { LINES } from './voices.js';
+import { isTouch } from './save.js';
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), rr = (a, b) => a + (b - a) * Math.random();
 const REV = { small: [.5, .9, .1], room: [.9, 1.4, .16], tile: [1.3, .5, .34], hall: [1.9, 1.2, .3], cellar: [2.6, 1.8, .42], attic: [1.1, 2.4, .2], out: [.4, 3, .03] };
 // Klangdateien: s = [Datei, Lautstärke, tiefste und höchste Abspielrate, synthetischen Klang darunterlegen]
@@ -13,8 +14,18 @@ export class Sound {
   /** Endlosschleife ohne hörbare Naht: das Ende wird in den Anfang geblendet */
   ring(k, to, v) { const c = this.c, b = this.fx[k], sr = b.sampleRate, m = sr * .06 | 0, X = sr * 1.4 | 0, L = b.length - 2 * m - X, o = c.createBuffer(b.numberOfChannels, L, sr); for (let h = 0; h < b.numberOfChannels; h++) { const a = b.getChannelData(h), q = o.getChannelData(h); q.set(a.subarray(m, m + L)); for (let i = 0; i < X; i++) { const t = i / X; q[i] = a[m + i] * Math.sqrt(t) + a[m + L + i] * Math.sqrt(1 - t); } } this.fx[k] = o; const s = c.createBufferSource(), g = c.createGain(); s.buffer = o; s.loop = true; g.gain.value = v; s.connect(g); g.connect(to); s.start(); }
   track(k) { if (!this.mus) return; const g = this.mus['t_' + k] = this.c.createGain(); g.gain.value = 0; g.connect(this.bus.music); this.ring(k, g, 1); this.setMood(this.mood, 2); }
+  /** iPad und iPhone: Ton wie bei Videos über die Medienlautstärke, auch bei eingeschaltetem Stummmodus */
+  media() {
+    try { const a = navigator.audioSession; if (a && a.type !== 'play-and-record' && a.type !== 'playback') a.type = 'playback'; } catch { } if (!isTouch() || document.hidden) return;
+    if (!this.still) { // Ältere Systeme schalten erst um, wenn ein (lautloses) Medium läuft
+      const n = 8000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((x, i) => b[o + i] = x.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+      const a = this.still = document.createElement('audio'); a.setAttribute('playsinline', ''); a.disableRemotePlayback = true; a.loop = true; a.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Ghost for Eating' }); } catch { }
+    }
+    if (this.still.paused) this.still.play().catch(() => { });
+  }
   /** Muss aus einer Berührung/einem Klick heraus aufgerufen werden (iOS) */
   unlock() {
+    this.media();
     if (this.c) { if (this.c.state !== 'running') this.c.resume?.(); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let c; try { c = this.c = new AC({ latencyHint: 'interactive' }); } catch { return; } c.resume?.();
     this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 5; this.comp.connect(c.destination); this.duck = c.createGain(); this.duckF = c.createBiquadFilter(); this.duckF.type = 'lowpass'; this.duckF.frequency.value = 20000; this.duck.connect(this.duckF); this.duckF.connect(this.comp);
     this.bus = {}; for (const k of ['music', 'env', 'monster', 'fx', 'ui']) { const g = this.bus[k] = c.createGain(); g.connect(k === 'ui' ? this.comp : this.duck); } this.setVolumes();
