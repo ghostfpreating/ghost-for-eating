@@ -31,4 +31,10 @@ export function roll(last, r = Math.random) {
   out[4] = { schluessel: pick(P.schluessel), zug: pick(P.zug), uhr: [0, 1, 2, 3, 4].map(() => pick(P[4])), a: pick(P[4]), b: pick(P[4]) }; cnt = {};
   out[5] = { kamera: pick(P[5]), spieluhr: pick(r() < .4 ? P.geheim : P[5]), ring: pick(P.ring), l0: pick(P[5]), l1: pick(P[5]), l2: pick(P[5]) }; return out;
 }
+/** Kleingeld im Haus: zusammen genau 75 Euro, auf Plätzen, die sonst leer bleiben */
+export const GELD = [20, 20, 10, 10, 5, 2, 2, 2, 1, 1, 1, 1];
+export function rollGeld(spawn, r = Math.random) {
+  const no = JSON.stringify(spawn), eng = s => /\.(under|in)$/.test(s), free = {}; for (const k of [1, 2, 3, 4, 5]) free[k] = P[k].filter(s => !no.includes(`"${s}"`) && !eng(s)); // je Hausteil gleich viel
+  return GELD.map((n, i) => { const L = free[i % 5 + 1]; return [L.splice(r() * L.length | 0, 1)[0], n]; });
+}
 export const POOL = P;
