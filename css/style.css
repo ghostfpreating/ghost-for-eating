@@ -180,3 +180,12 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;width:
 @media (orientation:landscape) and (max-width:1100px){#menu .nav .b{font-size:16px;letter-spacing:.06em;padding:0 12px}}
 @media (orientation:landscape) and (max-height:620px){#menu .nav{gap:5px;width:min(560px,56vw);margin-bottom:0}#menu .nav .b{font-size:15px;letter-spacing:.05em;height:clamp(32px,10vh,42px)}#menu #logo{width:min(300px,40vw,50vh)}}
 @media (orientation:portrait) and (max-height:760px){#menu .nav{gap:3px}#menu .nav .b{height:clamp(34px,5.8vh,42px);min-height:0}}
+
+/* Sprung ins Gesicht beim Verlassen */
+#sprung{background:#000;padding:0;overflow:hidden;z-index:60;cursor:none}#sprung img{position:absolute;left:50%;top:50%;width:max(100vw,100vh);height:max(100vw,100vh);margin:calc(max(100vw,100vh)/-2) 0 0 calc(max(100vw,100vh)/-2);opacity:0;object-fit:cover}#sprung p{margin:auto;font:400 clamp(26px,4vw,44px)/1.2 var(--type);color:#b8412c;animation:none}
+#sprung.los img{animation:sprung .24s cubic-bezier(.5,0,.9,.5) forwards,ruettel .09s .24s linear 9 alternate}#sprung.v1.los img{animation-name:sprung1,ruettel}#sprung.v2.los img{animation-name:sprung2,ruettel}#sprung.ruhig.los img{animation-iteration-count:1,0}#sprung.aus img{animation:none;opacity:0}
+#sprung.v1 img{transform-origin:47% 36%}#sprung.v2 img{transform-origin:62% 69%}#sprung.v2.los img{animation:sprung2 1.05s cubic-bezier(.6,0,.8,.4) forwards,ruettel .09s linear 11 alternate}#sprung.v2.ruhig.los img{animation-iteration-count:1,0}
+@keyframes sprung{0%{opacity:0;transform:translateY(2%) scale(.05)}15%{opacity:1}100%{opacity:1;transform:translateY(9%) scale(1.08)}}
+@keyframes sprung1{0%{opacity:0;transform:translate(90%,20%) scale(-.6,.6) rotate(40deg)}15%{opacity:1}100%{opacity:1;transform:translate(3%,12%) scale(-1.75,1.75) rotate(-6deg)}}
+@keyframes sprung2{0%{opacity:0;transform:translateY(60%) scale(.5)}8%{opacity:1}26%{opacity:1;transform:translateY(-6%) scale(1)}60%{transform:translate(-10%,-18%) scale(1.35)}100%{opacity:1;transform:translate(-12%,-19%) scale(9)}}
+@keyframes ruettel{0%{translate:-1.4% .9%}50%{translate:1.2% -1.2%}100%{translate:-.6% 1.4%;scale:1.05}}

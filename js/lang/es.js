@@ -86,8 +86,6 @@ export default {
 "Spiel verlassen?": "¿Salir del juego?",
 "Dein Fortschritt ist automatisch gespeichert.": "Tu progreso se ha guardado automáticamente.",
 "Bis bald, Netami.": "Hasta pronto, Netami.",
-"Du kannst diesen Tab oder die App jetzt schließen.": "Ya puedes cerrar esta pestaña o la aplicación.",
-"BACK TO MENU": "VOLVER AL MENÚ",
 "Credits": "Créditos",
 "Der Mann im Flur": "El hombre del pasillo",
 "Erste Begegnung": "Primer encuentro",
@@ -1067,5 +1065,6 @@ export default {
 "Verbinde …": "Conectando …",
 "Das Spiel läuft schon. Du kommst gleich dazu …": "La partida ya ha empezado. Entrarás en un momento …",
 "Warte, bis {0} das Spiel startet …": "Espera a que {0} empiece la partida …",
-"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js · PeerJS (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Aquí pasa algo raro.<h3>IDEA, MUNDO E HISTORIA</h3>Del autor del guion<h3>REALIZACIÓN</h3>El código, los modelos, las texturas, las animaciones y los sonidos<br>se crean casi por completo dentro del juego – con Claude Code<h3>TÉCNICA</h3>three.js · PeerJS (licencia MIT)<h3>FUENTES (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>GRACIAS</h3>A todos los que devuelven objetos<br>sin preguntar por qué desaparecieron."
+"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js · PeerJS (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Aquí pasa algo raro.<h3>IDEA, MUNDO E HISTORIA</h3>Del autor del guion<h3>REALIZACIÓN</h3>El código, los modelos, las texturas, las animaciones y los sonidos<br>se crean casi por completo dentro del juego – con Claude Code<h3>TÉCNICA</h3>three.js · PeerJS (licencia MIT)<h3>FUENTES (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>GRACIAS</h3>A todos los que devuelven objetos<br>sin preguntar por qué desaparecieron.",
+"Du gehst nirgendwohin.": "Tú no vas a ninguna parte."
 };

@@ -65,7 +65,6 @@ export default {
 "Spiel verlassen?": "Leave the game?",
 "Dein Fortschritt ist automatisch gespeichert.": "Your progress has been saved automatically.",
 "Bis bald, Netami.": "See you soon, Netami.",
-"Du kannst diesen Tab oder die App jetzt schließen.": "You can close this tab or the app now.",
 "Der Mann im Flur": "The Man in the Hallway",
 "Erste Begegnung": "First encounter",
 "Das Hungrige": "The Hungry One",
@@ -933,5 +932,6 @@ export default {
 "Verbinde …": "Connecting …",
 "Das Spiel läuft schon. Du kommst gleich dazu …": "The game is already running. You will join in a moment …",
 "Warte, bis {0} das Spiel startet …": "Wait until {0} starts the game …",
-"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js · PeerJS (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEA, WORLD AND STORY</h3>By the author of the script<h3>PRODUCTION</h3>Code, models, textures, animations and sounds<br>are created almost entirely procedurally in the game – with Claude Code<h3>TECHNOLOGY</h3>three.js · PeerJS (MIT licence)<h3>FONTS (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>THANKS</h3>To everyone who brings things back<br>without asking why they disappeared."
+"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js · PeerJS (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEA, WORLD AND STORY</h3>By the author of the script<h3>PRODUCTION</h3>Code, models, textures, animations and sounds<br>are created almost entirely procedurally in the game – with Claude Code<h3>TECHNOLOGY</h3>three.js · PeerJS (MIT licence)<h3>FONTS (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>THANKS</h3>To everyone who brings things back<br>without asking why they disappeared.",
+"Du gehst nirgendwohin.": "You are not going anywhere."
 };

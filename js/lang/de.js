@@ -21,7 +21,6 @@ export default {
 "Load Game": "Spiel laden",
 "Save Game": "Spiel speichern",
 "SAVE HERE": "HIER SPEICHERN",
-"BACK TO MENU": "ZURÜCK ZUM MENÜ",
 "Credits": "Mitwirkende",
 "LOCKED": "VERSCHLOSSEN",
 "3D VIEWS – DREHBARE MONSTERANSICHT": "3D-ANSICHTEN – DREHBARE MONSTER",
