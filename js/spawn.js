@@ -31,12 +31,16 @@ export function roll(last, r = Math.random) {
   out[4] = { schluessel: pick(P.schluessel), zug: pick(P.zug), uhr: [0, 1, 2, 3, 4].map(() => pick(P[4])), a: pick(P[4]), b: pick(P[4]) }; cnt = {};
   out[5] = { kamera: pick(P[5]), spieluhr: pick(r() < .4 ? P.geheim : P[5]), ring: pick(P.ring), l0: pick(P[5]), l1: pick(P[5]), l2: pick(P[5]) }; return out;
 }
-/** Geld im Haus: Jeder Lauf hat eine eigene Summe von 2 bis 400 Euro, zerlegt in Scheine (höchstens 50) und Münzen. [Platz, Betrag, Phase] */
-export const SCHEINE = [50, 20, 10, 5, 2, 1];
+/** Geld im Haus: Jeder Lauf hat eine eigene Summe von 2 bis 400 Euro, bei jedem Kunden (Phase 1–5) höchstens 100, zerlegt in Scheine (höchstens 50) und Münzen. [Platz, Betrag, Phase] */
+export const SCHEINE = [50, 20, 10, 5, 2, 1], JE_KUNDE = 100;
+const stueck = x => SCHEINE.reduce((c, n) => { c += x / n | 0; x %= n; return c; }, 0);
 export function rollGeld(spawn, r = Math.random) {
-  let sum = 2 + Math.round(398 * r() ** 1.6); const B = [], MAX = 18;
-  while (sum > 0) { const ok = SCHEINE.filter(n => n <= sum), knapp = MAX - B.length <= Math.ceil(sum / 50) + 5, n = knapp ? ok[0] : ok[r() * ok.length | 0]; B.push(n); sum -= n; }
-  const no = JSON.stringify(spawn), F = [1, 2, 3, 4, 5].map(k => P[k].filter(s => !no.includes(`"${s}"`) && !/\.(under|in)$/.test(s))), num = [0, 0, 0, 0, 0];
-  return B.map(n => { let k; do k = r() * 5 | 0; while (num[k] >= 5 || !F[k].length); num[k]++; return [F[k].splice(r() * F[k].length | 0, 1)[0], n, k + 1]; });
+  let sum = 2 + Math.round(398 * r() ** 1.6); const je = [0, 0, 0, 0, 0], no = JSON.stringify(spawn), out = [];
+  while (sum > 0) { const k = r() * 5 | 0, n = Math.min(sum, JE_KUNDE - je[k], 1 + (r() * 60 | 0)); je[k] += n; sum -= n; }
+  je.forEach((x, k) => {
+    const F = P[k + 1].filter(s => !no.includes(`"${s}"`) && !/\.(under|in)$/.test(s)); let max = Math.max(5, stueck(x));
+    while (x > 0) { const ok = SCHEINE.filter(n => n <= x && stueck(x - n) < max), n = ok[r() * ok.length | 0]; max--; x -= n; out.push([F.splice(r() * F.length | 0, 1)[0], n, k + 1]); }
+  });
+  return out;
 }
 export const POOL = P;
