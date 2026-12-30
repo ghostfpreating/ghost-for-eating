@@ -30,6 +30,7 @@ Dann `http://localhost:8000` öffnen. Auf dem iPad in Safari: *Teilen → Zum Ho
 - `js/rooms.js` – Grundriss und Möblierung · `js/house.js`, `furniture.js`, `mesher.js` – Bau der 3D-Welt
 - `js/monster.js`, `horror.js` – Kreaturen, Ereignisse, Jagd · `js/lights.js` – Licht · `js/audio.js` – alle Klänge
 - `js/ui.js`, `css/style.css` – Menüs, HUD, Handy, Inventar, Karte · `js/save.js` – Spielstände (im Browser)
+- `js/pics.js` – gemalte Bilder: Restaurant, Gerichte, Videos, Werbespot
 - `tests/bot.js` – spielt das Spiel automatisch durch (`runBot({ from: 0, to: 6, end: 2 })` in der Konsole)
 
 Modelle, Texturen und Klänge entstehen prozedural im Spiel. Verwendet werden three.js (MIT) und vier Schriften (SIL OFL).

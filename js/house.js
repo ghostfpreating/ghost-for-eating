@@ -173,7 +173,10 @@ export class World {
 
   // ---------- Türen ----------
   buildDoor(d) {
-    if (this.doors[d.id] || !this.rooms[d.a] || !this.rooms[d.b]) return; const y = d.lvl * LH, U = lightUniforms(), mats = new MatSet(U), D = { ...d, y, U, mats, angle: d.open || 0, target: d.open || 0, sign: 1, locked: d.lock || null, room: d.a }; this.doors[d.id] = D; this.rooms[d.a].doors.push(D); this.rooms[d.b].doors.push(D);
+    const A0 = this.rooms[d.a], B0 = this.rooms[d.b], seal = !A0 || !B0, old = this.doors[d.id]; if (seal && (!A0 && !B0 || d.id[0] === 'm') || old && (seal || !old.seal)) return; if (old) this.dropDoor(old);
+    // Raum dahinter noch nicht freigeschaltet: Die Öffnung bekommt trotzdem eine echte, verschlossene Tür – nie ein schwarzes Loch
+    if (seal) d = { ...d, k: d.k === 'arch' ? 'door' : d.k, lock: d.lock || 'zu', open: 0, seal: 1 };
+    const y = d.lvl * LH, U = lightUniforms(), mats = new MatSet(U), D = { ...d, y, U, mats, angle: d.open || 0, target: d.open || 0, sign: 1, locked: d.lock || null, room: d.a }; this.doors[d.id] = D; A0?.doors.push(D); B0?.doors.push(D);
     const g = new THREE.Group(); D.group = g; this.scene.add(g); g.position.set(d.at[0], y, d.at[1]); g.rotation.y = d.ax === 'z' ? 0 : PI / 2; D.pos = new THREE.Vector3(d.at[0], y + 1.05, d.at[1]);
     const hw = d.w / 2, m = new Mesher(); m.seed = d.id.length * 77 + 5;
     if (d.k === 'door' || d.k === 'front' || d.k === 'hidden') {
@@ -190,6 +193,7 @@ export class World {
     if (d.k === 'arch') { D.angle = D.target = 1; D.blocks = false; }
     this.poseDoor(D); return D;
   }
+  dropDoor(D) { this.scene.remove(D.group); D.group.traverse(m => m.geometry?.dispose()); for (const k of [D.a, D.b]) { const r = this.rooms[k]; if (r) r.doors = r.doors.filter(q => q !== D); } this.acts = this.acts.filter(a => a.door !== D); delete this.doors[D.id]; }
   poseDoor(D) { const e = D.angle; if (D.leaf) { D.leaf.rotation.y = -D.sign * e * 1.62; } if (D.shelf) D.shelf.position.x = e * (D.w + .55); }
   doorOpen(D) { return D.k === 'arch' || D.angle > .02; }
   buildPhase(p, list, onProgress) { return (async () => { const ids = list || Object.keys(ROOMS).filter(k => ROOMS[k].p <= p && !ROOMS[k].menu && ROOMS[k].p > 0); let i = 0; for (const k of ids) { this.buildRoom(k); onProgress?.(++i / ids.length); await new Promise(r => setTimeout(r)); } for (const d of DOORS) this.buildDoor(d); this.nav = {}; })(); }
