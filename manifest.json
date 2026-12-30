@@ -1,0 +1,14 @@
+{
+  "name": "Ghost for Eating",
+  "short_name": "Ghost for Eating",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#050607",
+  "theme_color": "#050607",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-rund.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
