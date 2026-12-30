@@ -4,6 +4,7 @@ import { Mesher, hexTint } from './mesher.js';
 import { MatSet, lightUniforms, patch, NL } from './materials.js';
 import { F, DEPTH } from './furniture.js';
 import { ROOMS, DOORS, LH } from './rooms.js';
+import { tr } from './i18n.js';
 import { art } from './art.js';
 import { TEX } from './textures.js';
 const PI = Math.PI, V = new THREE.Vector3(), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -190,8 +191,8 @@ export class World {
     else g = this.part(r, m, q.x, q.y, q.z, f => { f.geo(q.mat, (() => { const s = new THREE.CylinderGeometry(q.d / 2, q.d / 2, q.w, 16, 1, false, 0, PI); s.rotateZ(PI / 2); s.scale(1, .62, 1); s.computeVertexNormals(); return s; })(), 0, 0, q.d / 2, { tint: hexTint(0x5a3c28), us: 3 }); for (const x of [-.36, .36]) f.box('wood_dark', .05, .02, q.d, x, .16, q.d / 2); });
     const p = V.set(q.x + (q.kind === 'door' ? dir * q.w * .6 : 0), q.y, q.z + .02).applyMatrix4(m.top).clone(), con = { id, room: r.id, g, kind: q.kind, dir, open: o.open || 0, target: o.open || 0, base: g.position.clone(), rot: g.quaternion.clone(), d: q.d || .4, loot: o.loot, lock: o.lock, fw: new THREE.Vector3(0, 0, 1).transformDirection(m.top), p, name: q.kind === 'drawer' ? 'DRAWER' : q.kind === 'lid' ? 'TRUNK' : r.id === 'kueche' && q.thick ? 'FRIDGE' : 'CABINET', key };
     con.in = q.kind === 'drawer' ? new THREE.Vector3(0, -q.h / 2 + .03, -q.d * .4) : null; con.wp = q.kind === 'drawer' ? null : V.set(q.x + (q.kind === 'door' ? dir * q.w * .5 : 0), q.kind === 'lid' ? .3 : q.y - q.h / 2 + .05 + (q.h > 1.3 ? .06 : 0), q.z - (q.kind === 'lid' ? -.26 : .14)).applyMatrix4(m.top).clone();
-    if (o.hide && !o.nohide && q.side > 0) { const e = V.set(0, 0, .1).applyMatrix4(m.top).clone(); con.hide = { p: e, out: V.set(0, 0, .85).applyMatrix4(m.top).clone(), fw: con.fw }; }
-    this.poseContainer(con); this.containers[id] = con; this.acts.push({ id: 'c:' + id, room: r.id, pos: p, r: .34, con, label: () => con.hide && con.open > .5 && this.canHide?.() ? 'HIDE' : (con.target > .5 ? 'CLOSE ' : 'OPEN ') + con.name, can: () => !this.hidden, use: () => this.onContainer?.(con) });
+    if (o.hide && !o.nohide) { const e = V.set(0, 0, .1).applyMatrix4(m.top).clone(); con.hide = { p: e, out: V.set(0, 0, .85).applyMatrix4(m.top).clone(), fw: con.fw }; }
+    this.poseContainer(con); this.containers[id] = con; this.acts.push({ id: 'c:' + id, room: r.id, pos: p, r: .34, con, label: () => con.hide && this.canHide?.() ? 'HIDE' : con.target > .5 ? tr`CLOSE ${con.name}` : tr`OPEN ${con.name}`, can: () => !this.hidden, use: () => this.onContainer?.(con) });
   }
   poseContainer(c) { const e = c.open * c.open * (3 - 2 * c.open); if (c.kind === 'drawer') c.g.position.copy(c.base).addScaledVector(c.fw, e * c.d * .72); else if (c.kind === 'door') c.g.quaternion.copy(c.rot).multiply(new THREE.Quaternion().setFromAxisAngle(V.set(0, 1, 0), -c.dir * e * 1.9)); else c.g.quaternion.copy(c.rot).multiply(new THREE.Quaternion().setFromAxisAngle(V.set(1, 0, 0), -e * 1.35)); }
 

@@ -73,8 +73,12 @@ A.spill = [64, 64, (g, w, h) => { const d = g.createImageData(w, h); for (let y 
 A.cookie = [256, 256, (g, w, h) => { const d = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const r = Math.hypot(x - 127.5, y - 127.5) / 128, i = (y * w + x) * 4; let k = r < 1 ? Math.pow(1 - r, .55) * .62 + Math.exp(-r * r * 11) * .5 + Math.exp(-Math.pow((r - .55) * 13, 2)) * .1 : 0; k *= .96 + .04 * Math.sin(r * 60); k = Math.min(1, k); d.data[i] = 255 * k; d.data[i + 1] = 247 * k; d.data[i + 2] = 226 * k; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }];
 A.shadowman = [256, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(7px)'; ell(g, 128, 82, 27, 40, '#000'); poly(g, [[118, 110], [138, 110], [180, 145], [196, 330], [206, 415], [190, 418], [172, 260], [174, 505], [84, 505], [86, 260], [64, 420], [48, 414], [60, 330], [78, 145]], '#000'); g.filter = 'none'; }, 1];
 
+function draw(k, c) { const [w, h, f] = A[k], g = c.getContext('2d', { willReadFrequently: true }), ft = g.fillText; seed = [...k].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 2147483, 5) + 1; g.reset?.(); g.fillText = function (t, ...a) { if (/[A-Za-zÄÖÜäöü]{3}/.test(t)) words.add(k); return ft.call(g, t, ...a); }; f(g, w, h); delete g.fillText; }
+const words = new Set();
+/** Beschriftete Bilder nach einem Sprachwechsel neu malen */
+export function redraw() { for (const k of words) if (cache[k]) { draw(k, cache[k].image); cache[k].needsUpdate = true; } }
 export function art(k) {
-  if (cache[k]) return cache[k]; const [w, h, f, alpha] = A[k]; seed = [...k].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 2147483, 5) + 1; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); f(g, w, h);
+  if (cache[k]) return cache[k]; const [w, h, f, alpha] = A[k], c = document.createElement('canvas'); c.width = w; c.height = h; draw(k, c);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (k === 'night') t.wrapS = THREE.RepeatWrapping; t.userData = { alpha }; return cache[k] = t;
 }
 export const artURL = k => art(k).image.toDataURL('image/jpeg', .85);
