@@ -3,7 +3,7 @@
 export const LINES = [
   "Bist du auf der Suche nach einem ungewöhnlichen Job? Hast du keine Angst vor dem Unbekannten? Dann haben wir genau das Richtige für dich!",
   "Wir suchen Personen, die vermisste Gegenstände aus einem verlassenen Haus zurückholen können. Für jeden erfolgreich abgeschlossenen Auftrag gibt es eine Belohnung.",
-  "Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen. Einfach, oder?",
+  "Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.",
   "Bewerbung erfolgreich übermittelt.",
   "Sie haben eine neue E-Mail erhalten.",
   "Zugriff verweigert.",
