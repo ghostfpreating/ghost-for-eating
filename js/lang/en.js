@@ -803,5 +803,6 @@ export default {
 "Eine Vape? In diesem Haus?": "A vape? In this house?",
 "Eine flache, runde Dose. Der Deckel liegt schief, ein paar weiße Beutel sind noch drin. Sie sind steinhart – die Dose steht hier seit Jahren.": "A flat, round tin. The lid sits crooked, a few white pouches are still inside. They are rock hard – the tin has been here for years.",
 "Eine bunte Einweg-Vape mit schwarzem Mundstück. Der Akku müsste seit Jahren leer sein. Trotzdem leuchtet das Lämpchen – als würde gerade jemand daran ziehen.": "A colourful disposable vape with a black mouthpiece. The battery should have died years ago. Yet the little light is on – as if someone were inhaling right now.",
-"20 BEUTEL": "20 POUCHES"
+"20 BEUTEL": "20 POUCHES",
+"Das Handy ist in deiner Tasche. Tippe oben auf das Handy, um weiterzuschreiben.": "Your phone is in your pocket. Tap the phone icon at the top to keep writing."
 };

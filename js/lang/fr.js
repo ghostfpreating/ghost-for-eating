@@ -936,5 +936,6 @@ export default {
 "Eine Vape? In diesem Haus?": "Une vape ? Dans cette maison ?",
 "Eine flache, runde Dose. Der Deckel liegt schief, ein paar weiße Beutel sind noch drin. Sie sind steinhart – die Dose steht hier seit Jahren.": "Une boîte plate et ronde. Le couvercle est de travers, il reste quelques sachets blancs. Ils sont durs comme de la pierre – la boîte est là depuis des années.",
 "Eine bunte Einweg-Vape mit schwarzem Mundstück. Der Akku müsste seit Jahren leer sein. Trotzdem leuchtet das Lämpchen – als würde gerade jemand daran ziehen.": "Une vape jetable colorée à embout noir. La batterie devrait être vide depuis des années. Pourtant, le voyant est allumé – comme si quelqu’un tirait dessus en ce moment.",
-"20 BEUTEL": "20 SACHETS"
+"20 BEUTEL": "20 SACHETS",
+"Das Handy ist in deiner Tasche. Tippe oben auf das Handy, um weiterzuschreiben.": "Ton téléphone est dans ta poche. Touche le téléphone en haut pour continuer à écrire."
 };

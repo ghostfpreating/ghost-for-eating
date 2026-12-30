@@ -937,5 +937,6 @@ export default {
 "Eine Vape? In diesem Haus?": "¿Un vape? ¿En esta casa?",
 "Eine flache, runde Dose. Der Deckel liegt schief, ein paar weiße Beutel sind noch drin. Sie sind steinhart – die Dose steht hier seit Jahren.": "Una lata plana y redonda. La tapa está torcida y aún quedan unas bolsitas blancas. Están duras como piedras: la lata lleva años aquí.",
 "Eine bunte Einweg-Vape mit schwarzem Mundstück. Der Akku müsste seit Jahren leer sein. Trotzdem leuchtet das Lämpchen – als würde gerade jemand daran ziehen.": "Un vape desechable de colores con boquilla negra. La batería debería llevar años agotada. Aun así, la lucecita brilla, como si alguien estuviera aspirando ahora mismo.",
-"20 BEUTEL": "20 BOLSITAS"
+"20 BEUTEL": "20 BOLSITAS",
+"Das Handy ist in deiner Tasche. Tippe oben auf das Handy, um weiterzuschreiben.": "El móvil está en tu bolsillo. Toca el móvil de arriba para seguir escribiendo."
 };
