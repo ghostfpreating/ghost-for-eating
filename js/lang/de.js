@@ -23,7 +23,6 @@ export default {
 "SAVE HERE": "HIER SPEICHERN",
 "BACK TO MENU": "ZURÜCK ZUM MENÜ",
 "Credits": "Mitwirkende",
-"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Hier stimmt etwas nicht.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.",
 "LOCKED": "VERSCHLOSSEN",
 "3D VIEWS – DREHBARE MONSTERANSICHT": "3D-ANSICHTEN – DREHBARE MONSTER",
 "SOUND TESTS": "KLANGPROBEN",
@@ -122,5 +121,6 @@ export default {
 "INSERT": "EINLEGEN",
 "SIGN": "UNTERSCHREIBEN",
 "CONTROLS": "STEUERUNG",
-"HORROR SETTINGS": "GRUSEL"
+"HORROR SETTINGS": "GRUSEL",
+"<h3>GHOST FOR EATING</h3>Something is wrong here.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind.": "<h3>GHOST FOR EATING</h3>Hier stimmt etwas nicht.<h3>IDEE, WELT UND GESCHICHTE</h3>Vom Autor des Drehbuchs<h3>UMSETZUNG</h3>Code, Modelle, Texturen, Animationen und Klänge<br>entstehen fast vollständig prozedural im Spiel – mit Claude Code<h3>TECHNIK</h3>three.js (MIT-Lizenz)<h3>SCHRIFTEN (SIL OFL)</h3>IM Fell English SC · Barlow Condensed · Special Elite · Caveat<h3>DANKE</h3>An alle, die Gegenstände zurückbringen,<br>ohne zu fragen, warum sie verschwunden sind."
 };

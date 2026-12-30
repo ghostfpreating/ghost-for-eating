@@ -4,13 +4,14 @@ import { settings as C } from './save.js';
 const V = THREE.Vector3, ss = (x, k, dt) => 1 - Math.exp(-k * dt);
 export class Player {
   constructor(G) { this.G = G; this.p = new V(); this.v = new V(); this.yaw = 0; this.pitch = 0; this.ty = 0; this.tp = 0; this.bob = 0; this.bobA = 0; this.y = 0; this.eye = 1.5; this.shake = 0; this.kick = new THREE.Vector2(); this.kv = new THREE.Vector2(); this.roll = 0; this.fov = 0; this.fovK = 0; this.room = null; this.stam = 1; this.tired = 0; this.lock = 0; this.fear = 0; this.dir = new V(0, 0, -1); this.fd = new V(0, 0, -1); this.stepD = 0; this.push = 0; this.still = 0; this.moved = 0; this.hx = 0; this.lampOn = false; this.flk = 0; }
-  spawn(x, z, y, yaw = 0) { this.p.set(x, y, z); this.y = y; this.yaw = this.ty = yaw; this.pitch = this.tp = 0; this.v.set(0, 0, 0); this.room = this.G.W.roomAt(x, z, y, .15); this.cam(0); }
+  spawn(x, z, y, yaw = 0) { this.G.H?.drop(); this.p.set(x, y, z); this.y = y; this.yaw = this.ty = yaw; this.pitch = this.tp = 0; this.v.set(0, 0, 0); this.room = this.G.W.roomAt(x, z, y, .15); this.cam(0); }
   lookAt(q, k = 6) { const e = this.G.E.cam.position; this.turn = { yaw: Math.atan2(-(q.x - e.x), -(q.z - e.z)), pitch: Math.atan2(q.y - e.y, Math.hypot(q.x - e.x, q.z - e.z)), k, t: 1.1 }; }
   jolt(a = 1) { if (!C.camfx) return; this.kv.x += a * .9; this.kv.y += (Math.random() - .5) * a * 1.4; if (C.shake) this.shake = Math.max(this.shake, a * .35); }
   nod() { this.push = 1; }
   update(dt, i) {
-    const G = this.G, W = G.W, free = !this.lock; if (free) { this.ty -= i.lx; this.tp = Math.max(-1.45, Math.min(1.45, this.tp - i.ly)); }
+    const G = this.G, W = G.W, free = !this.lock, hid = G.H?.hidden; if (free || hid) { this.ty -= i.lx; this.tp = Math.max(-1.45, Math.min(1.45, this.tp - i.ly)); }
     if (this.turn) { const t = this.turn, d = Math.atan2(Math.sin(t.yaw - this.ty), Math.cos(t.yaw - this.ty)); this.ty += d * ss(0, t.k, dt); this.tp += (t.pitch - this.tp) * ss(0, t.k, dt); if ((t.t -= dt) < 0 || Math.abs(i.lx) + Math.abs(i.ly) > .02) this.turn = null; }
+    if (hid) { const a = Math.atan2(Math.sin(this.ty - hid.yaw), Math.cos(this.ty - hid.yaw)), l = hid.c.hide.lim || 1; this.ty -= a - Math.max(-l, Math.min(l, a)); if (hid.k !== 'ward') this.tp = Math.max(-.22, Math.min(hid.k === 'bed' ? .16 : .3, this.tp)); }
     const ks = 14 + 26 * C.camspeed; this.yaw += (this.ty - this.yaw) * ss(0, ks, dt); this.pitch += (this.tp - this.pitch) * ss(0, ks, dt);
     const want = free ? Math.hypot(i.x, i.z) : 0, run = i.run && want > .3 && this.tired <= 0; this.stam = Math.max(0, Math.min(1, this.stam + dt * (run ? (G.chase ? -.03 : -.09) : .13))); if (this.stam <= 0) this.tired = 3.2; else this.tired -= dt; if (this.tired > 0 && Math.random() < dt * .9) G.A.play('breath', { vol: .16, bus: 'fx' });
     const sp = (run ? 3.7 : 2.15) * (.8 + .2 * C.move) * (C.move < .7 ? .9 : 1), s = Math.sin(this.yaw), c = Math.cos(this.yaw), tx = free ? (i.x * c + i.z * s) * sp : 0, tz = free ? (-i.x * s + i.z * c) * sp : 0, a = ss(0, want > .02 ? 9 : 12, dt); this.v.x += (tx - this.v.x) * a; this.v.z += (tz - this.v.z) * a; const q = this.p, ox = q.x, oz = q.z;
