@@ -613,7 +613,6 @@ export default {
 "Guthaben: {0} €": "Saldo: {0} €",
 "Das war das letzte Geld. Mehr braucht man hier hoffentlich nicht.": "Era mi último dinero. Espero no necesitar más aquí.",
 "Tippe auf einen Artikel, um ihn zu kaufen. Für die Grundausrüstung reichen elf Euro genau.": "Toca un artículo para comprarlo. Once euros llegan justo para el equipo básico.",
-"{0} €? Dafür müsste ich zehn Aufträge erledigen.": "¿{0} €? Para eso tendría que hacer diez encargos.",
 "GEKAUFT": "COMPRADO",
 "Warum hat jemand das Gesicht übermalt?": "¿Por qué ha tapado alguien la cara con pintura?",
 "Was soll das denn bedeuten?": "¿Qué se supone que significa eso?",
@@ -947,5 +946,18 @@ export default {
 "Es fehlen noch {0} Gleisteile. Sie müssen irgendwo hier im Keller liegen.": "Faltan {0} piezas de vía. Tienen que estar en algún sitio aquí, en el sótano.",
 "Ohne die hunderttausend Euro, ohne Antworten – aber zu Hause. Fast allein.": "Sin los cien mil euros, sin respuestas, pero en casa. Casi a solas.",
 "+ {0},00 €   Belohnung für deine Aufträge": "+ {0},00 €   Recompensa por tus encargos",
-"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "Solo tienes que entrar en la casa, encontrar los objetos buscados y volver a salir."
+"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "Solo tienes que entrar en la casa, encontrar los objetos buscados y volver a salir.",
+"Laden": "Tienda",
+"Ausrüstung kaufen": "Comprar equipo",
+"Tippe auf einen Artikel, um ihn zu kaufen.": "Toca un artículo para comprarlo.",
+"Dafür fehlen dir noch {0} €.": "Te faltan {0} €.",
+"−{0} € – {1}. Neuer Kontostand: {2} €": "−{0} € – {1}. Nuevo saldo: {2} €",
+"{0} gekauft. Schon im Inventar.": "{0}: comprado. Ya está en tu inventario.",
+"Starke Lampe": "Lámpara potente",
+"Ein stärkerer Einsatz für deine Taschenlampe. Er war warm, als er ankam.": "Una bombilla más fuerte para tu linterna. Estaba caliente cuando llegó.",
+"Deine Taschenlampe leuchtet viel heller.": "Tu linterna brilla mucho más.",
+"Laufschuhe": "Zapatillas de correr",
+"Genau deine Größe. Du hast sie nirgends angegeben.": "Exactamente tu talla. No la has indicado en ninguna parte.",
+"Du kannst doppelt so lange rennen.": "Puedes correr el doble de tiempo.",
+"{0} €? Dafür müsste ich {1} Aufträge erledigen.": "¿{0} €? Para eso tendría que hacer {1} encargos."
 };

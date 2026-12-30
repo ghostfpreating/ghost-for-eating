@@ -489,7 +489,6 @@ export default {
 "Guthaben: {0} €": "Balance: €{0}",
 "Das war das letzte Geld. Mehr braucht man hier hoffentlich nicht.": "That was the last of my money. Hopefully I won’t need more in here.",
 "Tippe auf einen Artikel, um ihn zu kaufen. Für die Grundausrüstung reichen elf Euro genau.": "Tap an article to buy it. Eleven euros is exactly enough for the basic equipment.",
-"{0} €? Dafür müsste ich zehn Aufträge erledigen.": "€{0}? I’d have to do ten jobs for that.",
 "GEKAUFT": "BOUGHT",
 "Warum hat jemand das Gesicht übermalt?": "Why did someone paint over the face?",
 "Was soll das denn bedeuten?": "What is that supposed to mean?",
@@ -813,5 +812,18 @@ export default {
 "Es fehlen noch {0} Gleisteile. Sie müssen irgendwo hier im Keller liegen.": "{0} track pieces are still missing. They must be somewhere down here in the basement.",
 "Ohne die hunderttausend Euro, ohne Antworten – aber zu Hause. Fast allein.": "Without the hundred thousand euros, without answers – but at home. Almost alone.",
 "+ {0},00 €   Belohnung für deine Aufträge": "+ €{0}.00   Reward for your jobs",
-"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "All you have to do is enter the house, find the items and leave again."
+"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "All you have to do is enter the house, find the items and leave again.",
+"Laden": "Shop",
+"Ausrüstung kaufen": "Buy equipment",
+"Tippe auf einen Artikel, um ihn zu kaufen.": "Tap an item to buy it.",
+"Dafür fehlen dir noch {0} €.": "You are €{0} short.",
+"−{0} € – {1}. Neuer Kontostand: {2} €": "−€{0} – {1}. New balance: €{2}",
+"{0} gekauft. Schon im Inventar.": "{0} bought. Already in your inventory.",
+"Starke Lampe": "Strong Lamp",
+"Ein stärkerer Einsatz für deine Taschenlampe. Er war warm, als er ankam.": "A stronger insert for your flashlight. It was warm when it arrived.",
+"Deine Taschenlampe leuchtet viel heller.": "Your flashlight shines much brighter.",
+"Laufschuhe": "Running Shoes",
+"Genau deine Größe. Du hast sie nirgends angegeben.": "Exactly your size. You never told anyone.",
+"Du kannst doppelt so lange rennen.": "You can run twice as long.",
+"{0} €? Dafür müsste ich {1} Aufträge erledigen.": "€{0}? I’d have to complete {1} jobs for that."
 };

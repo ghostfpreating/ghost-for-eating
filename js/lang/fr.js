@@ -612,7 +612,6 @@ export default {
 "Guthaben: {0} €": "Solde : {0} €",
 "Das war das letzte Geld. Mehr braucht man hier hoffentlich nicht.": "C’était mon dernier argent. J’espère qu’il n’en faut pas plus ici.",
 "Tippe auf einen Artikel, um ihn zu kaufen. Für die Grundausrüstung reichen elf Euro genau.": "Touche un article pour l’acheter. Onze euros suffisent tout juste pour l’équipement de base.",
-"{0} €? Dafür müsste ich zehn Aufträge erledigen.": "{0} € ? Il me faudrait dix missions pour ça.",
 "GEKAUFT": "ACHETÉ",
 "Warum hat jemand das Gesicht übermalt?": "Pourquoi quelqu’un a-t-il recouvert le visage ?",
 "Was soll das denn bedeuten?": "Qu’est-ce que ça veut dire ?",
@@ -946,5 +945,18 @@ export default {
 "Es fehlen noch {0} Gleisteile. Sie müssen irgendwo hier im Keller liegen.": "Il manque encore {0} morceaux de rails. Ils doivent être quelque part ici, à la cave.",
 "Ohne die hunderttausend Euro, ohne Antworten – aber zu Hause. Fast allein.": "Sans les cent mille euros, sans réponses – mais à la maison. Presque seul.",
 "+ {0},00 €   Belohnung für deine Aufträge": "+ {0},00 €   Récompense pour tes missions",
-"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "Il te suffit d’entrer dans la maison, de trouver les objets recherchés et de ressortir."
+"Du musst lediglich das Haus betreten, die gesuchten Gegenstände finden und wieder verlassen.": "Il te suffit d’entrer dans la maison, de trouver les objets recherchés et de ressortir.",
+"Laden": "Boutique",
+"Ausrüstung kaufen": "Acheter de l’équipement",
+"Tippe auf einen Artikel, um ihn zu kaufen.": "Touche un article pour l’acheter.",
+"Dafür fehlen dir noch {0} €.": "Il te manque encore {0} €.",
+"−{0} € – {1}. Neuer Kontostand: {2} €": "−{0} € – {1}. Nouveau solde : {2} €",
+"{0} gekauft. Schon im Inventar.": "{0} : acheté. Déjà dans ton inventaire.",
+"Starke Lampe": "Lampe puissante",
+"Ein stärkerer Einsatz für deine Taschenlampe. Er war warm, als er ankam.": "Une ampoule plus forte pour ta lampe de poche. Elle était chaude à son arrivée.",
+"Deine Taschenlampe leuchtet viel heller.": "Ta lampe de poche éclaire beaucoup plus fort.",
+"Laufschuhe": "Chaussures de course",
+"Genau deine Größe. Du hast sie nirgends angegeben.": "Exactement ta pointure. Tu ne l’as indiquée nulle part.",
+"Du kannst doppelt so lange rennen.": "Tu peux courir deux fois plus longtemps.",
+"{0} €? Dafür müsste ich {1} Aufträge erledigen.": "{0} € ? Il me faudrait accomplir {1} missions pour ça."
 };
