@@ -67,10 +67,10 @@ export class Story {
   /** Der Zug wird erst gesucht, wenn die Schienen liegen: Bis dahin zeigt die Karte das nächste fehlende Gleisstück */
   zugLoc() { const f = this.f; if (f.train || f['t:zug']) return; const k = ['a', 'b'].find(k => !f['t:gleis:' + k]); if (!k) return void (this.loc.zug = { room: 'spiel', x: -2.4, z: -37.6 }); const [r, a] = this.spot(this.sp(4, k)), q = typeof a === 'string' ? this.G.slot(r, a) : { x: a[0], z: a[2] }; this.loc.zug = { room: r, x: q.x, z: q.z }; }
   // ---- Geld ----
-  /** Kleingeld, das im Haus herumliegt */
+  /** Geld, das im Haus herumliegt */
   money(p) {
-    const G = this.G, d = this.d; d.geld.forEach(([s, n], i) => { if (i % 5 + 1 !== p || this.f['g:' + i]) return; const b = n > 4 ? 'schein' : 'muenze';
-      G.place(b, ...this.spot(s), { id: 'geld' + i, label: 'PICK UP', name: `${n} €`, r: .2, s: n > 4 ? 1 : 1.25, dy: /\.(bed|seat)$/.test(s) ? .012 : 0, ry: i, use: e => { e.remove(); this.f['g:' + i] = 1; this.pay(n, c => tr`+${n} € – Im Haus gefunden. Neuer Kontostand: ${c} €`); G.A.play('cash', { vol: .6 }); G.ui.info(tr`${n} € gefunden. Du hast jetzt ${d.cash} €.`, 2.6); this.save(); } }); });
+    const G = this.G, d = this.d; d.geld.forEach(([s, n, q], i) => { if ((q || i % 5 + 1) !== p || this.f['g:' + i]) return; 
+      G.place('geld' + n, ...this.spot(s), { id: 'geld' + i, label: 'PICK UP', name: `${n} €`, r: .2, s: n > 4 ? 1.25 : 1.7, dy: /\.(bed|seat)$/.test(s) ? .012 : 0, ry: i, use: e => { e.remove(); this.f['g:' + i] = 1; this.pay(n, c => tr`+${n} € – Im Haus gefunden. Neuer Kontostand: ${c} €`); G.A.play('cash', { vol: .6 }); G.ui.info(tr`${n} € gefunden. Du hast jetzt ${d.cash} €.`, 2.6); this.save(); } }); });
   }
   /** Belohnung gutschreiben bzw. nach einem Fang die Hälfte verlieren; beides steht als Nachricht im Handy */
   pay(n, text) { const d = this.d, G = this.G; d.cash = Math.max(0, (d.cash || 0) + n); G.message('Meine Bank', text(d.cash), 1); return d.cash; }
