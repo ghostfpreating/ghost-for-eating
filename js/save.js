@@ -14,7 +14,9 @@ export const saveSettings = () => set('settings', settings);
 export function autoPreset(gl) { let r = ''; try { const e = gl.getExtension('WEBGL_debug_renderer_info'); r = gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) + ''; } catch { } const cores = navigator.hardwareConcurrency || 4; if (/swiftshader|llvmpipe|software/i.test(r)) return 'low'; if (isTouch()) return cores >= 4 ? 'medium' : 'low'; return /nvidia|radeon|geforce|rtx|apple m/i.test(r) ? 'high' : 'medium'; }
 export const SLOTS = ['auto', '1', '2', '3', '4', '5'];
 export const saves = {
-  write(slot, d) { d.date = Date.now(); const ok = set('save.' + slot, d); set('last', slot); return ok; }, read: s => get('save.' + s), last() { const l = get('last'); return l && this.read(l) ? l : this.list()[0]?.slot || null; }, del(s) { set('save.' + s, null); },
+  write(slot, d) { d.date = Date.now(); const ok = set('save.' + slot, d); if (slot !== 'mp') set('last', slot); return ok; }, read: s => get('save.' + s), last() { const l = get('last'); return l && this.read(l) ? l : this.list()[0]?.slot || null; }, del(s) { set('save.' + s, null); },
   list() { return SLOTS.map(slot => ({ slot, d: this.read(slot) })).filter(x => x.d).sort((a, b) => b.d.date - a.d.date); }
 };
+/** Name und Verbindung für gemeinsame Spiele */
+export const prefs = { ...(get('mp') || {}), save() { set('mp', { name: this.name, peer: this.peer }); } };
 export const meta = { data: Object.assign({ endings: [], photos: [], seen: [], stats: { time: 0, scares: 0, steps: 0, runs: 0 } }, get('meta') || {}), save() { set('meta', this.data); } };

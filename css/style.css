@@ -166,3 +166,11 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;width:
 @media (max-height:620px) and (orientation:landscape){#menu .nav{display:grid;grid-template-columns:1fr 1fr;width:min(430px,48vw);margin-bottom:0}#menu .nav .b{font-size:15px;letter-spacing:.1em;padding:0 12px}#menu #logo{width:min(300px,40vw,50vh)}}
 @media (prefers-reduced-motion:reduce){#menu .tp *,#load .lp{animation:none}.b,#subs p,.paper,.photo,.ph{animation:none}}
 .paper .big.lg{font-size:clamp(26px,3.4vw,34px);line-height:1.25}
+/* Gemeinsames Spiel */
+.mpb{border-left-color:#7f9a6a}.mp{max-width:620px;display:flex;flex-direction:column;gap:11px;padding-bottom:24px}.mp .lead{margin:0}.mp .b{width:320px;max-width:100%}
+.mpr{display:flex;gap:10px;align-items:stretch}.mpr .code{flex:1}.code{font:400 clamp(44px,8vw,70px)/1 var(--type);letter-spacing:.2em;color:#f4eedd;padding:12px 0 6px .2em;text-align:center;background:rgba(0,0,0,.45);border:1px solid var(--line);user-select:text;-webkit-user-select:text}.code.kl{font-size:40px}
+.mpl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mpl div{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--glass);border:1px solid var(--line);font-size:20px}.mpl i{width:16px;height:16px;border-radius:50%;background:var(--c)}.mpl small{margin-left:auto;color:var(--dim);font-size:15px}.mpl .frei{opacity:.45}
+.mpf{display:flex;align-items:center;gap:14px;font-size:19px}.mpf span{min-width:98px;color:var(--dim)}.mpf input{flex:1;min-width:0;height:50px;padding:0 14px;font:400 21px var(--type);background:rgba(0,0,0,.5);border:1px solid var(--line);color:#f4eedd;border-radius:2px}.mpf .cd{text-transform:uppercase;letter-spacing:.3em;font-size:28px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}.seg2 button{flex:1;text-align:center;justify-content:center;min-height:46px;padding:0 12px;background:var(--glass);border:1px solid var(--line);font-size:17px}.seg2 .sel{background:rgba(120,52,36,.55);border-color:#f0a184;color:#fff6e2}
+.mpc{color:var(--dim);font-size:17px;max-width:30em;margin:-8px 0 10px}
+.mpr .x{height:auto}@media (min-height:621px) and (max-height:900px){#menu .nav{gap:5px}#menu .nav .b{min-height:44px;height:44px}}

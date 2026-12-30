@@ -31,6 +31,12 @@ export function roll(last, r = Math.random) {
   out[4] = { schluessel: pick(P.schluessel), zug: pick(P.zug), uhr: [0, 1, 2, 3, 4].map(() => pick(P[4])), a: pick(P[4]), b: pick(P[4]) }; cnt = {};
   out[5] = { kamera: pick(P[5]), spieluhr: pick(r() < .4 ? P.geheim : P[5]), ring: pick(P.ring), l0: pick(P[5]), l1: pick(P[5]), l2: pick(P[5]) }; return out;
 }
+/** Zusatzkunden zu mehreren: ihre Sachen liegen in allen Räumen, die bis dahin offen sind */
+export function rollExtra(spawn, n, geld = [], r = Math.random) {
+  const T = { x3: [2, ['teekanne', 'brille', 'spiegelchen'], [1, 2, 3]], x2: [3, ['fussball', 'wecker', 'spielgeraet'], [1, 2]], x4: [4, ['puppe', 'kerze', 'gebiss'], [2, 3, 4]] };
+  for (const k in T) { const [ab, L, von] = T[k]; if (n < ab || spawn[k]) continue; const no = JSON.stringify([spawn, geld]), F = von.map(p => P[p].filter(s => !no.includes(`"${s}"`) && !/\.in$/.test(s) && !/\.seat$/.test(s))).filter(A => A.length); spawn[k] = {}; L.forEach((i, q) => { let A = F[(q + (r() * 2 | 0)) % F.length]; if (!A?.length) A = F.find(A => A.length); if (!A) { const g = geld.findIndex(g => von.some(p => P[p].includes(g[0]))); return void (spawn[k][i] = geld.splice(g, 1)[0][0]); } // notfalls weicht ein Geldschein
+      spawn[k][i] = A.splice(r() * A.length | 0, 1)[0]; }); } return spawn;
+}
 /** Geld im Haus: Jeder Lauf hat eine eigene Summe von 2 bis 400 Euro, bei jedem Kunden (Phase 1–5) höchstens 100, zerlegt in Scheine (höchstens 50) und Münzen. [Platz, Betrag, Phase] */
 export const SCHEINE = [50, 20, 10, 5, 2, 1], JE_KUNDE = 100;
 const stueck = x => SCHEINE.reduce((c, n) => { c += x / n | 0; x %= n; return c; }, 0);
@@ -38,8 +44,8 @@ export function rollGeld(spawn, r = Math.random) {
   let sum = 2 + Math.round(398 * r() ** 1.6); const je = [0, 0, 0, 0, 0], no = JSON.stringify(spawn), out = [];
   while (sum > 0) { const k = r() * 5 | 0, n = Math.min(sum, JE_KUNDE - je[k], 1 + (r() * 60 | 0)); je[k] += n; sum -= n; }
   je.forEach((x, k) => {
-    const F = P[k + 1].filter(s => !no.includes(`"${s}"`) && !/\.(under|in)$/.test(s)); let max = Math.max(5, stueck(x));
-    while (x > 0) { const ok = SCHEINE.filter(n => n <= x && stueck(x - n) < max), n = ok[r() * ok.length | 0]; max--; x -= n; out.push([F.splice(r() * F.length | 0, 1)[0], n, k + 1]); }
+    const frei = p => P[p].filter(s => !no.includes(`"${s}"`) && !/\.(under|in)$/.test(s) && !out.some(o => o[0] === s)); let F = frei(k + 1), max = Math.max(5, stueck(x));
+    while (x > 0) { const ok = SCHEINE.filter(n => n <= x && stueck(x - n) < max), n = ok[r() * ok.length | 0]; max--; x -= n; for (let p = k; !F.length && p; p--) F = frei(p); out.push([F.splice(r() * F.length | 0, 1)[0], n, k + 1]); }
   });
   return out;
 }

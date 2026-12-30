@@ -92,7 +92,7 @@ const FACE = {
   figure: { ex: .033, ey: .134, ez: .074, er: .024, iz: .09, ir: .0034, col: 0x5e6a66, skin: 0xaaa496, body: 0x9a9a9a, nT: 9, W: .03, D: .058, z0: .03, tl: .013 },
   hungry: { ex: .033, ey: .134, ez: .082, er: .024, iz: .098, ir: .0042, col: 0x8c7434, skin: 0x8d7468, body: 0x7d6456, nT: 13, W: .045, D: .092, z0: .018, tl: .021 },
   cat: { ex: .05, ey: .143, ez: .083, er: .031, iz: .1, ir: .017, col: 0xd8c22c, slit: 1, skin: 0x2b282e, body: 0x262329, nT: 21, W: .082, D: .128, z0: .004, tl: .027 },
-  hop: { ex: .056, ey: .138, ez: .066, er: .022, iz: .082, ir: .0085, col: 0xc22a1c, skin: 0xb8aa98, body: 0xb0a290, nT: 9, W: .034, D: .1, z0: .018, tl: .014 }
+  hop: { ex: .056, ey: .138, ez: .066, er: .022, iz: .082, ir: .0085, col: 0xc22a1c, skin: 0x2a282c, body: 0x252328, nT: 9, W: .034, D: .1, z0: .018, tl: .014 }
 };
 const GC = {}; const geo = (k, f) => GC[k] || (GC[k] = f());
 
