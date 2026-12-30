@@ -4,12 +4,12 @@ const Q = Math.PI / 2;
 export const LH = 3.2;
 export const PHASES = [
   { n: 0, title: 'PROLOG', sub: 'DAS PROBLEM MIT DEM GELD', en: 'PROLOGUE', amb: 1, tension: 0 },
-  { n: 1, title: 'PHASE 1', sub: 'DER ERSTE AUFTRAG', en: 'FIRST CONTACT', lamp: 1, amb: 1, flicker: .02, tension: .25, events: [1, 2, 4, 5, 7, 10, 11, 12, 14], scares: ['A', 'D', 'F', 'H', 'I', 'K', 'L', 'M'], gap: [24, 42] },
-  { n: 2, title: 'PHASE 2', sub: 'DAS HAUS VERÄNDERT SICH', en: 'THE HOUSE EXPANDS', lamp: .92, amb: .95, flicker: .05, tension: .4, events: [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14], scares: ['A', 'D', 'B', 'F', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [21, 38] },
-  { n: 3, title: 'PHASE 3', sub: 'DIE STIMMEN IM HAUS', en: 'THE UNKNOWN ROOMS', lamp: .84, amb: .88, flicker: .09, tension: .55, events: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15], scares: ['A', 'D', 'B', 'E', 'F', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [19, 34] },
-  { n: 4, title: 'PHASE 4', sub: 'DER KELLER', en: 'DEEPER INSIDE', lamp: .76, amb: .8, flicker: .13, tension: .7, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], scares: ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [17, 32] },
-  { n: 5, title: 'PHASE 5', sub: 'DAS GEHEIMNIS DES HAUSES', en: 'THE FORBIDDEN AREA', lamp: .66, amb: .72, flicker: .17, tension: .85, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], scares: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [16, 30] },
-  { n: 6, title: 'PHASE 6', sub: 'DER LETZTE RAUM', en: 'THE FINAL EXPANSION', lamp: .6, amb: .66, flicker: .2, tension: 1, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], scares: ['A', 'B', 'C', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [15, 28] }
+  { n: 1, title: 'PHASE 1', sub: 'DER ERSTE AUFTRAG', en: 'FIRST CONTACT', lamp: .92, amb: .84, flicker: .02, tension: .25, events: [1, 2, 4, 5, 7, 10, 11, 12, 14, 16, 19], scares: ['A', 'D', 'F', 'H', 'I', 'K', 'L', 'M'], gap: [19, 34] },
+  { n: 2, title: 'PHASE 2', sub: 'DAS HAUS VERÄNDERT SICH', en: 'THE HOUSE EXPANDS', lamp: .84, amb: .78, flicker: .05, tension: .4, events: [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 16, 17, 19], scares: ['A', 'D', 'B', 'F', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [17, 30] },
+  { n: 3, title: 'PHASE 3', sub: 'DIE STIMMEN IM HAUS', en: 'THE UNKNOWN ROOMS', lamp: .76, amb: .72, flicker: .09, tension: .55, events: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], scares: ['A', 'D', 'B', 'E', 'F', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [15, 27] },
+  { n: 4, title: 'PHASE 4', sub: 'DER KELLER', en: 'DEEPER INSIDE', lamp: .69, amb: .65, flicker: .13, tension: .7, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], scares: ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [14, 26] },
+  { n: 5, title: 'PHASE 5', sub: 'DAS GEHEIMNIS DES HAUSES', en: 'THE FORBIDDEN AREA', lamp: .6, amb: .58, flicker: .17, tension: .85, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], scares: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [13, 24] },
+  { n: 6, title: 'PHASE 6', sub: 'DER LETZTE RAUM', en: 'THE FINAL EXPANSION', lamp: .55, amb: .54, flicker: .2, tension: 1, events: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], scares: ['A', 'B', 'C', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], gap: [12, 22] }
 ];
 const R = {}; const room = (id, name, lvl, p, r, o) => { R[id] = { id, name, lvl, p, r, h: 2.8, wall: 'paper_ochre', floor: 'floor_planks', ceil: 'plaster', snd: 'room', step: 'wood', f: [], ...o }; };
 
