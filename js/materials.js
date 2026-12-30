@@ -14,7 +14,7 @@ export const lightUniforms = () => ({
   uDis: { value: 0 }
 });
 
-export function patch(mat, U, { packedRough = true, dissolve = false } = {}) {
+export function patch(mat, U, { packedRough = true, dissolve = false, glas = false } = {}) {
   mat.userData.U = U;
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
@@ -28,6 +28,7 @@ float n31(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(
     if (packedRough) f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * sampledDiffuseColor.a;');
     if (dissolve) f = f.replace('#include <map_fragment>', `float dn=n31(vOP*9.)*.7+n31(vOP*31.)*.3; if(uDis>0.&&dn<uDis) discard;\n#include <map_fragment>\nif(uDis>0.) diffuseColor.rgb*=smoothstep(uDis,uDis+.16,dn);`);
     if (dissolve) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularColor*=.45; material.specularColorBlended*=.45;');
+    if (glas) f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n diffuseColor.a=mix(diffuseColor.a,.85,pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2));'); // Ränder von Glas sind dichter
     f = f.replace('#include <lights_fragment_begin>', `#include <lights_fragment_begin>
 { IncidentLight rl; rl.visible=true;
 ${Array.from({ length: NL }, (_, i) => `{ vec3 L=uLP[${i}].xyz-vWP; float d=length(L),w=clamp(1.-pow(d/uLP[${i}].w,4.),0.,1.); float a=vVis[${i}]*w*w/(.35+d*d);
@@ -37,7 +38,7 @@ ${Array.from({ length: NL }, (_, i) => `{ vec3 L=uLP[${i}].xyz-vWP; float d=leng
  reflectedLight.directDiffuse *= mix(.55,1.,vAO);`);
     sh.fragmentShader = f;
   };
-  mat.customProgramCacheKey = () => 'gfe' + packedRough + dissolve;
+  mat.customProgramCacheKey = () => 'gfe' + packedRough + dissolve + glas;
   return mat;
 }
 
@@ -47,7 +48,7 @@ export class MatSet {
   get(name) {
     if (this.m[name]) return this.m[name];
     const t = TEX[name], p = PROP[name] || [0, 1]; let m;
-    if (name === 'glass') { m = patch(new THREE.MeshStandardMaterial({ map: TEX.plain.map, transparent: true, opacity: .22, roughness: .12, metalness: 0, vertexColors: true, depthWrite: false }), this.U); }
+    if (name === 'glass') { m = patch(new THREE.MeshStandardMaterial({ map: TEX.plain.map, transparent: true, opacity: .22, roughness: .12, metalness: 0, vertexColors: true, depthWrite: false }), this.U, { glas: true }); }
     else m = patch(new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normal, normalScale: new THREE.Vector2(p[1], p[1]), metalness: p[0], roughness: 1, vertexColors: true, side: name === 'leaf' || name === 'linen' ? THREE.DoubleSide : THREE.FrontSide }), this.U);
     m.name = name; return this.m[name] = m;
   }
