@@ -924,5 +924,6 @@ export default {
 "SIGN": "SIGNER",
 "<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Letzte Seite:": "<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Dernière page :",
 "CONTROLS": "COMMANDES",
-"HORROR SETTINGS": "HORREUR"
+"HORROR SETTINGS": "HORREUR",
+"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt": "<h3>VOIX</h3>Voix Piper libres, rendues graves pour le jeu<h3>IMAGE DE TITRE</h3>Créée avec une IA"
 };

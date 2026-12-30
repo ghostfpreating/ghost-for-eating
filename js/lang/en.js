@@ -791,5 +791,6 @@ export default {
 "Sicherungskasten": "Fuse Box",
 "Projektor": "Projector",
 "100.000 €": "€100,000",
-"<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Letzte Seite:": "<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Last page:"
+"<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Letzte Seite:": "<hr style=\"border:0;border-top:1px solid #5a4a30;margin:14px 0\">Last page:",
+"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt": "<h3>VOICES</h3>Free Piper voices, tuned deep for the game<h3>TITLE PICTURE</h3>Made with AI"
 };

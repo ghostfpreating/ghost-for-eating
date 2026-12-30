@@ -30,5 +30,5 @@ export class Mic {
   }
   /** Im Schrank: Geräusch 0–1 über der Schwelle; ein gleichmäßig lauter Raum hebt die Schwelle an */
   start() { this.listen(1); this.amb = this.floor; this.val = 0; }
-  hear(dt) { const v = this.level(); this.val += (v - this.val) * Math.min(1, dt * (v > this.val ? 26 : 9)); this.amb += (v - this.amb) * Math.min(1, dt * (v < this.amb ? 3 : .05)); const th = this.lim = Math.min(this.voice * .85, Math.max(this.thr, this.amb * 2)); return window.speechSynthesis?.speaking ? 0 : cl((this.val - th) / th + .5) * (this.val > th ? 1 : 0); }
+  hear(dt) { const v = this.level(); this.val += (v - this.val) * Math.min(1, dt * (v > this.val ? 26 : 9)); this.amb += (v - this.amb) * Math.min(1, dt * (v < this.amb ? 3 : .05)); const th = this.lim = Math.min(this.voice * .85, Math.max(this.thr, this.amb * 2)); return window.speechSynthesis?.speaking || performance.now() < (this.G?.A?.talk || 0) ? 0 : cl((this.val - th) / th + .5) * (this.val > th ? 1 : 0); }
 }
