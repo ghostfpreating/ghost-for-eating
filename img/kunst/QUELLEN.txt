@@ -1,0 +1,11 @@
+Gemälde im Spiel (alle gemeinfrei, für das Spiel zugeschnitten und leicht abgedunkelt)
+
+mona      Leonardo da Vinci, Mona Lisa, um 1503-1519 (Musée du Louvre)
+portMonster  eigenes Bild für das Spiel
+
+The Metropolitan Museum of Art, New York - Open Access (CC0), Objektnummern:
+port1 437397 Rembrandt · port2 436259 Van Dyck · port3 436574 El Greco · port4 437401 Rembrandt
+port5 437879 Vermeer · port6 437386 Rembrandt-Werkstatt (im Spiel übermalt) · port7 436573 El Greco
+port8 437392 Rembrandt · port9 437056 Memling · port10 437385 Rembrandt · port11 437402 Rembrandt · port12 436258 Van Dyck
+land1 437549 Ruisdael · land2 436833 · land3 435908 Claude Lorrain · land4 435962 Corot · land5 436832 Koninck
+land6 436615 Dirck Hals · land7 437854 Turner · land8 436105 David · land9 435809 Bruegel d. Ä.
