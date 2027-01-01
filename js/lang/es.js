@@ -1132,5 +1132,6 @@ export default {
 "GOLD: AUS": "ORO: NO",
 "{0} von {1} gesammelt": "{0} de {1} conseguidos",
 "EXTRA – FÜR DIE BELOHNUNG NICHT NÖTIG": "EXTRA – NO HACEN FALTA PARA LA RECOMPENSA",
-"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt<h3>GEMÄLDE</h3>Alte Meister aus The Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (gemeinfrei)": "<h3>VOCES</h3>Voces libres de Piper, hechas graves para el juego<h3>IMAGEN DE PORTADA</h3>Creada con IA<h3>CUADROS</h3>Maestros antiguos del Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (dominio público)"
+"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt<h3>GEMÄLDE</h3>Alte Meister aus The Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (gemeinfrei)": "<h3>VOCES</h3>Voces libres de Piper, hechas graves para el juego<h3>IMAGEN DE PORTADA</h3>Creada con IA<h3>CUADROS</h3>Maestros antiguos del Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (dominio público)",
+"Alles in diesem Regal hat einmal geschrien.": "Todo lo que hay en este estante gritó alguna vez."
 };

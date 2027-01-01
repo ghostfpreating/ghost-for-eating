@@ -1131,5 +1131,6 @@ export default {
 "GOLD: AUS": "OR : NON",
 "{0} von {1} gesammelt": "{0} sur {1} collectés",
 "EXTRA – FÜR DIE BELOHNUNG NICHT NÖTIG": "BONUS – PAS NÉCESSAIRES POUR LA RÉCOMPENSE",
-"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt<h3>GEMÄLDE</h3>Alte Meister aus The Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (gemeinfrei)": "<h3>VOIX</h3>Voix Piper libres, rendues graves pour le jeu<h3>IMAGE DE TITRE</h3>Créée avec une IA<h3>TABLEAUX</h3>Maîtres anciens du Metropolitan Museum of Art (Open Access, CC0)<br>La Joconde : Léonard de Vinci (domaine public)"
+"<h3>STIMMEN</h3>Freie Piper-Stimmen, für das Spiel tief gestimmt<h3>TITELBILD</h3>Mit KI erzeugt<h3>GEMÄLDE</h3>Alte Meister aus The Metropolitan Museum of Art (Open Access, CC0)<br>Mona Lisa: Leonardo da Vinci (gemeinfrei)": "<h3>VOIX</h3>Voix Piper libres, rendues graves pour le jeu<h3>IMAGE DE TITRE</h3>Créée avec une IA<h3>TABLEAUX</h3>Maîtres anciens du Metropolitan Museum of Art (Open Access, CC0)<br>La Joconde : Léonard de Vinci (domaine public)",
+"Alles in diesem Regal hat einmal geschrien.": "Tout ce qui est sur cette étagère a crié un jour."
 };
